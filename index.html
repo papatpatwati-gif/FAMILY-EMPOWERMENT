@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>KaffahMedia — Family Upgrading</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        /* Tema Default (Elegan/Gelap) */
+:root { 
+    --bg: #0b0d11; --card: #161b22; --accent: #bfa063; 
+    --text: #ffffff; --muted: #9aa0a6; --input-bg: #000000;
+    --border: rgba(255,255,255,0.1);
+}
+
+[data-theme="sejuk"] {
+    --bg: #ffffff; --card: #f0f7f0; --accent: #1b5e20; 
+    --text: #052e05; --muted: #4a5d4a; --input-bg: #ffffff;
+    --border: #c8e6c9;
+}
+
+/* Memastikan teks terbaca di mode apapun */
+body { background: var(--bg); color: var(--text); transition: 0.3s; }
+.card { background: var(--card); border: 1px solid var(--border); box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+h3 { color: var(--accent) !important; font-weight: 800; }
+label { color: var(--muted) !important; font-weight: 600; }
+input, select, textarea { 
+    background: var(--input-bg) !important; 
+    color: var(--text) !important; 
+    border: 1px solid var(--border) !important; 
+}
+        body { background: var(--bg); color: var(--text); font-family: 'Plus Jakarta Sans', sans-serif; margin: 0; padding: 20px; line-height: 1.6; }
+        .container { max-width: 500px; margin: auto; }
+        
+        .header { text-align: center; margin-bottom: 25px; border-bottom: 1px solid rgba(191,160,99,0.1); padding-bottom: 15px; }
+        .header h1 { color: var(--accent); font-size: 26px; margin: 0; letter-spacing: 2px; font-weight: 800; }
+        
+        .card { background: var(--card); border-radius: var(--radius); padding: 20px; margin-bottom: 20px; border: 1px solid rgba(255,255,255,0.05); }
+        h3 { font-size: 14px; color: var(--accent); margin-top: 0; margin-bottom: 15px; display: flex; align-items: center; gap: 8px; text-transform: uppercase; letter-spacing: 1px; }
+
+        .date-box { font-size: 11px; color: var(--accent); margin-bottom: 10px; font-weight: 600; text-align: center; }
+        .select-city { width: 100%; background: #000; color: #fff; border: 1px solid #333; padding: 10px; border-radius: 10px; font-size: 13px; margin-bottom: 15px; outline: none; }
+        .sholat-row { display: flex; justify-content: space-between; font-size: 13px; padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+
+        .wisdom-box { background: rgba(191,160,99,0.05); border-left: 3px solid var(--accent); padding: 15px; margin-bottom: 20px; border-radius: 0 15px 15px 0; }
+        #wisdom-text { font-style: italic; font-size: 13px; color: #fff; display: block; margin-bottom: 8px; }
+        #doa-arab { font-size: 1.3rem; line-height: 1.8; color: #fff; margin: 10px 0; display: block; text-align: right; }
+        #wisdom-author { font-size: 10px; color: var(--accent); font-weight: 800; }
+
+        input[type="date"], input[type="number"], input[type="text"], textarea { 
+            width: 100%; background: #000; border: 1px solid #333; color: #fff; padding: 12px; 
+            border-radius: 12px; font-size: 14px; box-sizing: border-box; outline: none; margin-bottom: 10px; font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        /* Styling Khusus Input Buku Agar Matching */
+        .book-field { border-left: 3px solid var(--accent) !important; }
+        .book-field:focus { border-color: var(--accent) !important; background: rgba(191,160,99,0.05) !important; }
+
+        .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; text-align: center; }
+        .cal-day-label { font-size: 10px; color: var(--muted); font-weight: 800; padding-bottom: 5px; }
+        .cal-cell { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; font-size: 11px; border-radius: 8px; background: rgba(255,255,255,0.02); color: #444; }
+        .cal-cell.filled { background: var(--accent); color: #000; font-weight: 800; }
+        .cal-cell.today { border: 1px solid var(--accent); color: var(--accent); }
+
+        .btn-save { 
+            width: 100%; padding: 16px; border-radius: 12px; border: none; 
+            background: linear-gradient(135deg, #bfa063, #8a7345); 
+            color: #000; font-weight: 800; cursor: pointer; margin-top: 10px;
+            opacity: 0.6; pointer-events: none; transition: 0.3s;
+        }
+        .btn-save.ready { opacity: 1; pointer-events: auto; }
+
+        .blog-link { display: block; color: #9aa0a6; text-decoration: none; font-size: 12px; margin-bottom: 10px; padding: 10px; background: #000; border-radius: 10px; }
+   /* Gaya Khusus untuk Blok Tilawah */
+.quran-flex {
+    display: flex; 
+    gap: 10px; 
+    margin-top: 10px;
+    flex-wrap: wrap;
+}
+
+.input-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.tilawah-select, .tilawah-input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #fff;
+    color: #333; /* Warna teks gelap agar terbaca */
+    font-size: 13px;
+    outline: none;
+}
+
+.tilawah-select:focus, .tilawah-input:focus {
+    border-color: var(--accent);
+}
+
+.ayat-range {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Pastikan dropdown option juga memiliki warna teks gelap */
+select option {
+    color: #333;
+    background: #fff;
+} </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>KAFFAMEDIA</h1>
+        <p style="font-size: 10px; color: var(--muted); margin-top: 4px;">FAMILY EMPOWERMENT</p>
+        <div style="margin-top: 15px;">
+    <button onclick="toggleTheme()" id="themeBtn" style="background: var(--accent); color: #fff; border: none; padding: 8px 15px; border-radius: 20px; font-size: 10px; font-weight: 800; cursor: pointer; letter-spacing: 1px;">
+        🍃 MODE SEJUK
+    </button>
+</div>
+    </div>
+
+    <div class="card">
+        <h3>🕋 Waktu Sholat & Hijriyah</h3>
+        <div id="date-display" class="date-box">Memuat Tanggal...</div>
+        <select id="city-select" class="select-city" onchange="updateJadwal()">
+            <option value="Jakarta">DKI Jakarta</option>
+            <option value="Bandung">Bandung</option>
+            <option value="Cianjur">Cianjur</option>
+            <option value="Sukabumi">Sukabumi</option>
+            <option value="Surabaya">Surabaya</option>
+        </select>
+        <div id="prayer-times"></div>
+    </div>
+
+    <div class="wisdom-box">
+        <span id="wisdom-text">Memuat doa...</span>
+        <span id="doa-arab" dir="rtl"></span>
+        <span id="wisdom-author"></span>
+        <div onclick="initDoa()" style="font-size: 9px; color: var(--muted); cursor: pointer; margin-top: 10px;">🔄 GANTI DOA</div>
+    </div>
+<div class="card">
+    <h3>📖 Target Tilawah Hari Ini</h3>
+    <div class="quran-flex">
+        <div style="flex: 2; min-width: 160px;">
+            <label style="font-size:11px; color:var(--muted)">Pilih Surat:</label>
+            <select id="surat-select" class="tilawah-select">
+                <option value="">-- Pilih Surat --</option>
+            </select>
+        </div>
+        
+        <div style="flex: 1; min-width: 120px;">
+            <label style="font-size:11px; color:var(--muted)">Rentang Ayat:</label>
+            <div class="ayat-range">
+                <input type="number" id="ayat-start" class="tilawah-input" placeholder="Mulai">
+                <span style="color: var(--muted)">-</span>
+                <input type="number" id="ayat-end" class="tilawah-input" placeholder="Akhir">
+                <div id="ai-tadabbur-box" style="margin-top: 10px; display: none;">
+    <button onclick="getTadabbur()" style="background: #e8f5e9; color: #2e7d32; border: 1px solid #2e7d32; padding: 5px 12px; border-radius: 15px; font-size: 10px; cursor: pointer; font-weight: bold;">
+        ✨ TANYA TADABBUR (AI)
+    </button>
+    <div id="tadabbur-result" style="margin-top: 8px; font-size: 11px; color: #444; font-style: italic; line-height: 1.4; background: #fff; padding: 10px; border-radius: 8px; border-left: 3px solid #2e7d32;">
+        </div>
+</div>
+            </div>
+        </div>
+    </div>
+</div>
+    <div class="card">
+        <h3>📚 Literasi & Agenda</h3>
+        <label style="font-size:11px; color:var(--muted)">Judul Buku yang sedang dibaca:</label>
+        <input type="text" id="bookTitle" class="book-field" placeholder="Judul buku..." oninput="checkValidation()">
+        
+        <label style="font-size:11px; color:var(--muted)">Rencana Kebaikan Hari Ini:</label>
+        <textarea id="agenda-input" rows="2" placeholder="Tulis rencana..." oninput="checkValidation()"></textarea>
+    </div>
+
+    <div class="card">
+        <h3>🗓️ Jejak Kebajikan (Bulan Ini)</h3>
+        <div class="calendar-grid" id="calendarBody">
+            <div class="cal-day-label">S</div><div class="cal-day-label">S</div><div class="cal-day-label">R</div><div class="cal-day-label">K</div><div class="cal-day-label">J</div><div class="cal-day-label">S</div><div class="cal-day-label">M</div>
+        </div>
+    </div>
+    <div id="detail-kegiatan" class="card" style="display: none; border-left: 5px solid var(--accent); background: #f9f9f9;">
+    <h3 style="margin-bottom: 10px;">📝 Detail Jejak: <span id="det-tgl">-</span></h3>
+    <div id="det-content" style="font-size: 13px; line-height: 1.6;">
+        </div>
+    <button onclick="this.parentElement.style.display='none'" style="margin-top:10px; border:none; background:none; color:red; cursor:pointer; font-size:10px;">[ TUTUP ]</button>
+</div>
+
+    <div class="card">
+        <h3>🏠 Muhasabah Harian</h3>
+        <input type="date" id="tglInput">
+        
+        <label style="font-size:11px; color:var(--muted)">Sholat Berjamaah & Sunnah (0-3)</label>
+        <input type="number" id="in-sholat" min="0" max="3" placeholder="0-3">
+
+        <label style="font-size:11px; color:var(--muted)">Tadarus & Tilawah (0-3)</label>
+        <input type="number" id="in-tilawah" min="0" max="3" placeholder="0-3">
+
+        <label style="font-size:11px; color:var(--muted)">Majelis Ilmu / Baca Buku (0-3)</label>
+        <input type="number" id="in-diskusi" min="0" max="3" placeholder="0-3">
+
+        <label style="font-size:11px; color:var(--muted)">Silaturahmi / Ziarah (0-3)</label>
+        <input type="number" id="in-silaturahmi" min="0" max="3" placeholder="0-3">
+
+        <button class="btn-save" id="saveBtn" onclick="saveData()">💾 SIMPAN JEJAK KELUARGA</button>
+    </div>
+
+    <div class="card">
+        <h3>🛠️ Alat Bantu & Panduan</h3>
+        <a href="https://bioqu.id/Aplikasi_waris_KaffahMedia" class="blog-link">⚖️ Hitung Waris Keluarga</a>
+        <a href="https://bioqu.id/Aplikasi_Zakat_Kaffahmedia" class="blog-link">💰 Kalkulator Zakat</a>
+        <a href="https://www.kaffahmedia.web.id/search/label/Parenting" class="blog-link" style="color:var(--accent)">→ Blog: Parenting & Keluarga</a>
+    </div>
+
+    <p style="text-align:center; font-size:9px; color:#333; margin: 30px 0;">KAFFAMEDIA STANDARDS © 2025</p>
+</div>
+
+<script>
+  const KEY = "kaffah_family_v1";
+const doaKumpulan = [
+    {t: "Ya Allah, teguhkan hatiku di atas agama-Mu.", a: "يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ", ref: "— HR. Tirmidzi"},
+    {t: "Sayangilah kedua orang tuaku.", a: "رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ وَارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا", ref: "— QS. Al-Isra: 24"}
+];
+
+const daftarSurat = ["Al-Fatihah", "Al-Baqarah", "Ali 'Imran", "An-Nisa'", "Al-Ma'idah", "Al-An'am", "Al-A'raf", "Al-Anfal", "At-Taubah", "Yunus", "Hud", "Yusuf", "Ar-Ra'd", "Ibrahim", "Al-Hijr", "An-Nahl", "Al-Isra'", "Al-Kahf", "Maryam", "Ta-Ha", "Al-Anbiya'", "Al-Hajj", "Al-Mu'minun", "An-Nur", "Al-Furqan", "Asy-Syu'ara'", "An-Naml", "Al-Qasas", "Al-'Ankabut", "Ar-Rum", "Luqman", "As-Sajdah", "Al-Ahzab", "Saba'", "Fatir", "Ya-Sin", "As-Saffat", "Sad", "Az-Zumar", "Ghafir", "Fussilat", "Asy-Syura", "Az-Zukhruf", "Ad-Dukhan", "Al-Jathiyah", "Al-Ahqaf", "Muhammad", "Al-Fath", "Al-Hujurat", "Qaf", "Adh-Dhariyat", "At-Tur", "An-Najm", "Al-Qamar", "Ar-Rahman", "Al-Waqi'ah", "Al-Hadid", "Al-Mujadilah", "Al-Hashr", "Al-Mumtahanah", "As-Saff", "Al-Jumu'ah", "Al-Munafiqun", "At-Taghabun", "At-Talaq", "At-Tahrim", "Al-Mulk", "Al-Qalam", "Al-Haqqah", "Al-Ma'arij", "Nuh", "Al-Jinn", "Al-Muzzammil", "Al-Muddaththir", "Al-Qiyamah", "Al-Insan", "Al-Mursalat", "An-Naba'", "An-Nazi'at", "'Abasa", "At-Takwir", "Al-Infitar", "Al-Mutaffifin", "Al-Inshiqaq", "Al-Buruj", "At-Tariq", "Al-A'la", "Al-Ghashiyah", "Al-Fajr", "Al-Balad", "Asy-Shams", "Al-Layl", "Ad-Duha", "Ash-Sharh", "At-Tin", "Al-'Alaq", "Al-Qadr", "Al-Bayyinah", "Az-Zalzalah", "Al-'Adiyat", "Al-Qari'ah", "At-Takathur", "Al-'Asr", "Al-Humazah", "Al-Fil", "Quraysh", "Al-Ma'un", "Al-Kauthar", "Al-Kafirun", "An-Nasr", "Al-Masad", "Al-Ikhlas", "Al-Falaq", "An-Nas"];
+
+// SATU-SATUNYA ONLOAD
+window.onload = () => {
+    // Set default tanggal hari ini
+    const tglInput = document.getElementById('tglInput');
+    if(tglInput) tglInput.value = new Date().toISOString().split('T')[0];
+    
+    initSurat();
+    initApp();
+};
+
+function initApp() {
+    initDoa();
+    updateJadwal();
+    renderCalendar();
+    checkValidation();
+}
+
+function initSurat() {
+    const select = document.getElementById('surat-select');
+    if(!select) return;
+    select.innerHTML = '<option value="">-- Pilih Surat --</option>';
+    daftarSurat.forEach((surat, index) => {
+        let option = document.createElement('option');
+        option.value = surat;
+        option.text = `${index + 1}. ${surat}`;
+        select.appendChild(option);
+    });
+}
+
+function initDoa() {
+    const rand = doaKumpulan[Math.floor(Math.random()*doaKumpulan.length)];
+    document.getElementById('wisdom-text').innerText = `"${rand.t}"`;
+    document.getElementById('doa-arab').innerText = rand.a;
+    document.getElementById('wisdom-author').innerText = rand.ref;
+}
+
+async function updateJadwal() {
+    const city = document.getElementById('city-select').value;
+    try {
+        const res = await fetch(`https://api.aladhan.com/v1/timingsByCity?city=${city}&country=Indonesia&method=11`);
+        const data = await res.json();
+        const t = data.data.timings;
+        const d = data.data.date;
+        document.getElementById('date-display').innerHTML = `${d.readable} | ${d.hijri.day} ${d.hijri.month.en} ${d.hijri.year} H`;
+        document.getElementById('prayer-times').innerHTML = `
+            <div class="sholat-row"><span>Subuh</span><b>${t.Fajr}</b></div>
+            <div class="sholat-row"><span>Dzuhur</span><b>${t.Dhuhr}</b></div>
+            <div class="sholat-row"><span>Ashar</span><b>${t.Asr}</b></div>
+            <div class="sholat-row"><span>Maghrib</span><b>${t.Maghrib}</b></div>
+            <div class="sholat-row"><span>Isya</span><b>${t.Isha}</b></div>
+        `;
+    } catch(e) { console.error("Gagal memuat jadwal"); }
+}
+
+function checkValidation() {
+    const book = document.getElementById('bookTitle').value.trim();
+    const agenda = document.getElementById('agenda-input').value.trim();
+    const btn = document.getElementById('saveBtn');
+    if (book.length >= 3 && agenda.length >= 3) {
+        btn.classList.add('ready');
+    } else {
+        btn.classList.remove('ready');
+    }
+}
+
+function renderCalendar() {
+    const calBody = document.getElementById('calendarBody');
+    const labels = Array.from(calBody.querySelectorAll('.cal-day-label'));
+    calBody.innerHTML = '';
+    labels.forEach(l => calBody.appendChild(l));
+    
+    const now = new Date();
+    const logs = JSON.parse(localStorage.getItem(KEY) || "[]");
+    const year = now.getFullYear(); 
+    const month = now.getMonth();
+    const firstDay = new Date(year, month, 1).getDay();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    
+    for(let i=1; i < (firstDay === 0 ? 7 : firstDay); i++) {
+        let empty = document.createElement('div'); empty.className = 'cal-cell'; calBody.appendChild(empty);
+    }
+
+    for(let d=1; d <= daysInMonth; d++) {
+        let cell = document.createElement('div'); 
+        cell.className = 'cal-cell'; 
+        cell.innerText = d;
+        let dateStr = `${year}-${String(month+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+        const logHariIni = logs.find(l => l.tgl === dateStr);
+
+        if(logHariIni) {
+            cell.classList.add('filled');
+            cell.onclick = function() {
+                // Isi form kembali
+                document.getElementById('tglInput').value = logHariIni.tgl;
+                document.getElementById('in-sholat').value = (logHariIni.s || 0);
+                document.getElementById('in-tilawah').value = (logHariIni.t || 0);
+                document.getElementById('in-diskusi').value = (logHariIni.d || 0);
+                document.getElementById('in-silaturahmi').value = (logHariIni.si || 0);
+                document.getElementById('bookTitle').value = logHariIni.bookTitle || "";
+                document.getElementById('agenda-input').value = logHariIni.agenda || "";
+                
+                if(logHariIni.detailTilawah) {
+                    document.getElementById('surat-select').value = logHariIni.detailTilawah.surat || "";
+                    document.getElementById('ayat-start').value = logHariIni.detailTilawah.ayatStart || "";
+                    document.getElementById('ayat-end').value = logHariIni.detailTilawah.ayatEnd || "";
+                }
+                
+                // Alert info ringkas
+                const q = logHariIni.detailTilawah;
+                alert(`Jejak ${dateStr}:\n📖 Tilawah: ${q?.surat || '-'} (${q?.ayatStart || 0}-${q?.ayatEnd || 0})\n📚 Buku: ${logHariIni.bookTitle || '-'}`);
+            };
+        }
+        if(d === now.getDate() && month === now.getMonth()) cell.classList.add('today');
+        calBody.appendChild(cell);
+    }
+}
+
+function saveData() {
+    const tgl = document.getElementById('tglInput').value;
+    if(!tgl) return alert("Silakan pilih tanggal!");
+
+    const s = parseInt(document.getElementById('in-sholat').value)||0;
+    const t = parseInt(document.getElementById('in-tilawah').value)||0;
+    const d = parseInt(document.getElementById('in-diskusi').value)||0;
+    const si = parseInt(document.getElementById('in-silaturahmi').value)||0;
+    
+    // Ambil data Tilawah + Hasil Tadabbur AI
+    const surat = document.getElementById('surat-select').value;
+    const ayatStart = document.getElementById('ayat-start').value;
+    const ayatEnd = document.getElementById('ayat-end').value;
+    const teksTadabbur = document.getElementById('tadabbur-result').innerText;
+
+    const dataHarian = {
+        tgl, 
+        total: s+t+d+si,
+        detailTilawah: { 
+            surat, 
+            ayatStart, 
+            ayatEnd,
+            aiNote: teksTadabbur // Menyimpan hasil AI
+        },
+        bookTitle: document.getElementById('bookTitle').value,
+        agenda: document.getElementById('agenda-input').value
+    };
+
+    let logs = JSON.parse(localStorage.getItem(KEY) || "[]");
+    const idx = logs.findIndex(l => l.tgl === tgl);
+    
+    if(idx > -1) logs[idx] = dataHarian; 
+    else logs.push(dataHarian);
+    
+    localStorage.setItem(KEY, JSON.stringify(logs));
+    alert("Bismillah, jejak keluarga dan Tadabbur AI berhasil disimpan!");
+    renderCalendar();
+}
+
+function toggleTheme() {
+    const body = document.documentElement;
+    const btn = document.getElementById('themeBtn');
+    if (body.getAttribute('data-theme') === 'sejuk') {
+        body.removeAttribute('data-theme');
+        btn.innerText = "🍃 MODE SEJUK";
+        btn.style.background = "#bfa063";
+    } else {
+        body.setAttribute('data-theme', 'sejuk');
+        btn.innerText = "✨ MODE ELEGAN";
+        btn.style.background = "#2e7d32";
+    }
+}
+// 1. Fungsi untuk menampilkan tombol AI saat surat dipilih
+document.getElementById('surat-select').addEventListener('change', function() {
+    const box = document.getElementById('ai-tadabbur-box');
+    if (this.value !== "") {
+        box.style.display = 'block';
+        document.getElementById('tadabbur-result').innerHTML = "Klik tombol di atas untuk melihat keutamaan surat ini.";
+    } else {
+        box.style.display = 'none';
+    }
+});
+
+// 2. Fungsi Simulasi AI Tadabbur
+async function getTadabbur() {
+    const surat = document.getElementById('surat-select').value;
+    const ayatStart = document.getElementById('ayat-start').value;
+    const ayatEnd = document.getElementById('ayat-end').value;
+    const resultDiv = document.getElementById('tadabbur-result');
+    
+    // GANTI DENGAN API KEY ANDA
+    const API_KEY = "PASTE_KODE_API_KEY_ANDA_DISINI"; 
+    const URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${API_KEY}`;
+
+    if (!surat) return;
+
+    resultDiv.innerHTML = "⏳ Menghubungkan ke AI Kaffah...";
+
+    // Prompt khusus agar AI menjawab dengan gaya bahasa KAFFAMEDIA
+    const promptText = `Berikan tadabbur singkat dan motivasi untuk keluarga muslim yang sedang membaca Surat ${surat} ayat ${ayatStart || 1} sampai ${ayatEnd || 'akhir'}. Jawab dalam 1-2 kalimat yang menyentuh hati.`;
+
+    try {
+        const response = await fetch(URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                contents: [{ parts: [{ text: promptText }] }]
+            })
+        });
+
+        const data = await response.json();
+        const aiResponse = data.candidates[0].content.parts[0].text;
+        
+        resultDiv.innerHTML = `<b>Tadabbur AI:</b> "${aiResponse}"`;
+    } catch (error) {
+        console.error(error);
+        resultDiv.innerHTML = "❌ Gagal terhubung ke AI. Pastikan API Key benar.";
+    }
+
+    // Simulasi data AI (Bisa ditarik dari API nantinya)
+    const dataTadabbur = {
+        "Al-Fatihah": "Surat ini adalah 'Ummul Kitab', pembuka segala kebaikan dan penyembuh hati.",
+        "Al-Baqarah": "Surat terpanjang yang melindungi rumah dari gangguan setan jika dibaca rutin.",
+        "Ali 'Imran": "Berisi tentang keteguhan iman dan pembelaan Allah terhadap hamba-Nya.",
+        "Al-Kahf": "Cahaya pelindung dari fitnah Dajjal jika dibaca pada hari Jumat.",
+        "Ar-Rahman": "Mengingatkan kita tentang nikmat Allah yang tak terhitung agar kita selalu bersyukur.",
+        "Al-Mulk": "Surat yang akan menjadi syafaat dan pelindung dari siksa kubur.",
+        "Al-Waqi'ah": "Dikenal sebagai surat kekayaan (pembuka pintu rezeki) bagi yang merutinkannya.",
+        "An-Nas": "Perlindungan terakhir manusia dari bisikan jahat jin dan manusia."
+    };
+
+    setTimeout(() => {
+        // Jika surat ada di database simulasi, tampilkan. Jika tidak, beri pesan umum.
+        const pesan = dataTadabbur[surat] || `Surat ${surat} mengandung hikmah luar biasa sebagai petunjuk hidup dan penenang jiwa bagi keluarga yang membacanya.`;
+        resultDiv.innerHTML = `<b>Tadabbur AI:</b> "${pesan}"`;
+    }, 800);
+}
+</script>
+</body>
+</html>
